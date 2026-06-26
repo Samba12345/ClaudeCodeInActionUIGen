@@ -183,7 +183,7 @@ test("MessageList renders multiple messages in correct order", () => {
   const { container } = render(<MessageList messages={messages} />);
 
   // Get all message containers in order
-  const messageContainers = container.querySelectorAll(".rounded-lg");
+  const messageContainers = container.querySelectorAll(".rounded-2xl");
 
   // Verify we have 4 messages
   expect(messageContainers).toHaveLength(4);
@@ -218,7 +218,7 @@ test("MessageList handles step-start parts", () => {
   expect(screen.getByText("Step 1 content")).toBeDefined();
   expect(screen.getByText("Step 2 content")).toBeDefined();
   // Check that a separator exists (hr element)
-  const container = screen.getByText("Step 1 content").closest(".rounded-lg");
+  const container = screen.getByText("Step 1 content").closest(".rounded-2xl");
   expect(container?.querySelector("hr")).toBeDefined();
 });
 
@@ -238,18 +238,18 @@ test("MessageList applies correct styling for user vs assistant messages", () =>
 
   render(<MessageList messages={messages} />);
 
-  const userMessage = screen.getByText("User message").closest(".rounded-lg");
+  const userMessage = screen.getByText("User message").closest(".rounded-2xl");
   const assistantMessage = screen
     .getByText("Assistant message")
-    .closest(".rounded-lg");
+    .closest(".rounded-2xl");
 
   // User messages should have blue background
-  expect(userMessage?.className).toContain("bg-blue-500");
+  expect(userMessage?.className).toContain("bg-blue-600");
   expect(userMessage?.className).toContain("text-white");
 
-  // Assistant messages should have gray background
-  expect(assistantMessage?.className).toContain("bg-gray-50");
-  expect(assistantMessage?.className).toContain("text-gray-900");
+  // Assistant messages should have neutral background
+  expect(assistantMessage?.className).toContain("bg-neutral-50");
+  expect(assistantMessage?.className).toContain("text-neutral-900");
 });
 
 test("MessageList handles empty content with parts", () => {
@@ -282,7 +282,7 @@ test("MessageList shows loading for assistant message with empty parts", () => {
   );
 
   // Check that exactly one "Generating..." text appears
-  const loadingText = container.querySelectorAll(".text-gray-500");
+  const loadingText = container.querySelectorAll(".text-neutral-400");
   const generatingElements = Array.from(loadingText).filter(
     (el) => el.textContent === "Generating..."
   );

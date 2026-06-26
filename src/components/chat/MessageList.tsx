@@ -15,17 +15,17 @@ export function MessageList({ messages, isLoading }: MessageListProps) {
   if (messages.length === 0) {
     return (
       <>
-        <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-50 mb-4 shadow-sm">
+        <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 mb-4 border border-blue-100 shadow-sm">
           <Bot className="h-7 w-7 text-blue-600" />
         </div>
-        <p className="text-neutral-900 font-semibold text-lg mb-2">Start a conversation to generate React components</p>
-        <p className="text-neutral-500 text-sm max-w-sm">I can help you create buttons, forms, cards, and more</p>
+        <p className="text-neutral-900 font-semibold text-xl mb-2">Start a conversation to generate React components</p>
+        <p className="text-neutral-400 text-sm max-w-sm">I can help you create buttons, forms, cards, and more</p>
       </>
     );
   }
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto px-4 py-6">
+    <div className="flex flex-col h-full overflow-y-auto px-4 py-6 bg-neutral-50/50">
       <div className="space-y-6 max-w-4xl mx-auto w-full">
         {messages.map((message) => (
           <div
@@ -37,8 +37,8 @@ export function MessageList({ messages, isLoading }: MessageListProps) {
           >
             {message.role === "assistant" && (
               <div className="flex-shrink-0">
-                <div className="w-9 h-9 rounded-lg bg-white border border-neutral-200 shadow-sm flex items-center justify-center">
-                  <Bot className="h-4.5 w-4.5 text-neutral-700" />
+                <div className="w-9 h-9 rounded-full bg-neutral-900 shadow-sm flex items-center justify-center">
+                  <Bot className="h-4.5 w-4.5 text-white" />
                 </div>
               </div>
             )}
@@ -48,10 +48,10 @@ export function MessageList({ messages, isLoading }: MessageListProps) {
               message.role === "user" ? "items-end" : "items-start"
             )}>
               <div className={cn(
-                "rounded-xl px-4 py-3",
-                message.role === "user" 
-                  ? "bg-blue-600 text-white shadow-sm" 
-                  : "bg-white text-neutral-900 border border-neutral-200 shadow-sm"
+                "rounded-2xl px-4 py-3.5",
+                message.role === "user"
+                  ? "bg-blue-600 text-white shadow-md"
+                  : "bg-neutral-50 text-neutral-900 border border-neutral-200/80 shadow-sm"
               )}>
                 <div className="text-sm">
                   {message.parts ? (
@@ -70,8 +70,8 @@ export function MessageList({ messages, isLoading }: MessageListProps) {
                             );
                           case "reasoning":
                             return (
-                              <div key={partIndex} className="mt-3 p-3 bg-white/50 rounded-md border border-neutral-200">
-                                <span className="text-xs font-medium text-neutral-600 block mb-1">Reasoning</span>
+                              <div key={partIndex} className="mt-3 p-3 bg-neutral-100/60 rounded-md border border-neutral-200/60">
+                                <span className="text-xs font-medium text-neutral-500 block mb-1">Reasoning</span>
                                 <span className="text-sm text-neutral-700">{part.reasoning}</span>
                               </div>
                             );
@@ -100,7 +100,7 @@ export function MessageList({ messages, isLoading }: MessageListProps) {
                       {isLoading &&
                         message.role === "assistant" &&
                         messages.indexOf(message) === messages.length - 1 && (
-                          <div className="flex items-center gap-2 mt-3 text-neutral-500">
+                          <div className="flex items-center gap-1.5 mt-3 text-neutral-400">
                             <Loader2 className="h-3 w-3 animate-spin" />
                             <span className="text-sm">Generating...</span>
                           </div>
@@ -115,7 +115,7 @@ export function MessageList({ messages, isLoading }: MessageListProps) {
                   ) : isLoading &&
                     message.role === "assistant" &&
                     messages.indexOf(message) === messages.length - 1 ? (
-                    <div className="flex items-center gap-2 text-neutral-500">
+                    <div className="flex items-center gap-1.5 text-neutral-400">
                       <Loader2 className="h-3 w-3 animate-spin" />
                       <span className="text-sm">Generating...</span>
                     </div>
@@ -126,7 +126,7 @@ export function MessageList({ messages, isLoading }: MessageListProps) {
             
             {message.role === "user" && (
               <div className="flex-shrink-0">
-                <div className="w-9 h-9 rounded-lg bg-blue-600 shadow-sm flex items-center justify-center">
+                <div className="w-9 h-9 rounded-full bg-blue-600 ring-2 ring-blue-100 shadow-sm flex items-center justify-center">
                   <User className="h-4.5 w-4.5 text-white" />
                 </div>
               </div>
