@@ -1,0 +1,126 @@
+- generic [active] [ref=e1]:
+  - alert [ref=e2]
+  - generic [ref=e4]:
+    - generic [ref=e6]:
+      - heading "React Component Generator" [level=1] [ref=e8]
+      - generic [ref=e10]:
+        - generic [ref=e52]:
+          - generic [ref=e53]:
+            - generic [ref=e56]: "Create a pricing card component with three tiers: Basic, Pro, and Enterprise"
+            - img [ref=e59]
+          - generic [ref=e77]:
+            - img [ref=e80]
+            - generic [ref=e85]:
+              - paragraph [ref=e87]: This is a static response. You can place an Anthropic API key in the .env file to use the Anthropic API for component generation. Let me create an App.jsx file to display the component.
+              - generic [ref=e90]: Creating /App.jsx
+              - separator [ref=e91]
+              - paragraph [ref=e93]: I'll create a Card component for you.
+              - generic [ref=e96]: Creating /components/Card.jsx
+              - separator [ref=e97]
+              - paragraph [ref=e99]: Now let me enhance the component with better styling.
+              - generic [ref=e102]: Editing /components/Card.jsx
+              - separator [ref=e103]
+              - generic [ref=e104]:
+                - paragraph [ref=e105]: "Perfect! I've created:"
+                - list [ref=e106]:
+                  - listitem [ref=e107]:
+                    - strong [ref=e108]: Card.jsx
+                    - text: "- A fully-featured card component"
+                  - listitem [ref=e109]:
+                    - strong [ref=e110]: App.jsx
+                    - text: "- The main app file that displays the component"
+                - paragraph [ref=e111]: The component is now ready to use. You can see the preview on the right side of the screen.
+        - generic [ref=e20]:
+          - textbox "Describe the React component you want to create..." [ref=e21]
+          - button [disabled] [ref=e22]:
+            - img [ref=e23]
+    - separator [ref=e26]
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - tablist [ref=e31]:
+          - tab "Preview" [ref=e32]
+          - tab "Code" [selected] [ref=e33]
+        - generic [ref=e34]:
+          - button "Sign In" [ref=e35]
+          - button "Sign Up" [ref=e36]
+      - generic [ref=e113]:
+        - generic [ref=e119]:
+          - generic [ref=e120]:
+            - generic [ref=e121] [cursor=pointer]:
+              - img [ref=e122]
+              - img [ref=e124]
+              - generic [ref=e126]: components
+            - generic [ref=e129] [cursor=pointer]:
+              - img [ref=e130]
+              - generic [ref=e135]: Card.jsx
+          - generic [ref=e137] [cursor=pointer]:
+            - img [ref=e138]
+            - generic [ref=e143]: App.jsx
+        - separator [ref=e144]
+        - code [ref=e149]:
+          - generic [ref=e150]:
+            - generic [ref=e152]:
+              - generic [ref=e365]: "1"
+              - generic [ref=e157]: "2"
+              - generic [ref=e366]:
+                - generic [ref=e367] [cursor=pointer]: 
+                - generic [ref=e368]: "3"
+              - generic [ref=e370]: "4"
+              - generic [ref=e372]: "5"
+              - generic [ref=e374]: "6"
+              - generic [ref=e376]: "7"
+              - generic [ref=e377]:
+                - generic [ref=e378] [cursor=pointer]: 
+                - generic [ref=e379]: "8"
+              - generic [ref=e380]:
+                - generic [ref=e381] [cursor=pointer]: 
+                - generic [ref=e382]: "9"
+              - generic [ref=e383]:
+                - generic [ref=e384] [cursor=pointer]: 
+                - generic [ref=e385]: "10"
+              - generic [ref=e386]:
+                - generic [ref=e387] [cursor=pointer]: 
+                - generic [ref=e388]: "11"
+              - generic [ref=e389]:
+                - generic [ref=e390] [cursor=pointer]: 
+                - generic [ref=e391]: "12"
+              - generic [ref=e191]: "13"
+              - generic [ref=e193]: "14"
+              - generic [ref=e195]: "15"
+              - generic [ref=e197]: "16"
+              - generic [ref=e395]: "17"
+              - generic [ref=e396]:
+                - generic [ref=e397] [cursor=pointer]: 
+                - generic [ref=e398]: "18"
+              - generic [ref=e401]: "19"
+              - generic [ref=e404]: "20"
+            - generic [ref=e313]:
+              - generic [ref=e485]: import React from 'react';
+              - generic [ref=e487]: "const Card = ({"
+              - generic [ref=e489]: title = "Welcome to Our Service",
+              - generic [ref=e491]: description = "Discover amazing features and
+              - generic [ref=e493]: capabilities that will transform your
+              - generic [ref=e495]: imageUrl,
+              - generic [ref=e497]: actions
+              - generic [ref=e499]: "}) => {"
+              - generic [ref=e501]: return (
+              - generic [ref=e503]: <div className="bg-white rounded-lg shadow-md
+              - generic [ref=e505]: "{imageUrl && ("
+              - generic [ref=e507]: <img
+              - generic [ref=e509]: "src={imageUrl}"
+              - generic [ref=e511]: "alt={title}"
+              - generic [ref=e513]: className="w-full h-48 object-cover"
+              - generic [ref=e515]: />
+              - generic [ref=e517]: experience.",
+              - generic [ref=e519]: overflow-hidden">
+              - generic [ref=e521]: ")}"
+              - generic [ref=e523]: <div className="p-6 hover:bg-gray-50
+              - generic [ref=e525]: transition-colors">
+              - generic [ref=e527]: <h3 className="text-xl font-semibold
+              - generic [ref=e529]: "mb-2\">{title}</h3>"
+              - generic [ref=e531]: <p className="text-gray-600 mb-4">
+              - generic [ref=e533]: "{description}</p>"
+            - textbox "Editor content" [ref=e362]: ")} </div> </div> ); }; export default Card;"
+  - generic [ref=e363]:
+    - alert
+    - alert

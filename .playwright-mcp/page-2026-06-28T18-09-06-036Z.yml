@@ -1,0 +1,50 @@
+- generic [active] [ref=e1]:
+  - alert [ref=e2]
+  - generic [ref=e4]:
+    - generic [ref=e6]:
+      - heading "React Component Generator" [level=1] [ref=e8]
+      - generic [ref=e10]:
+        - generic [ref=e52]:
+          - generic [ref=e53]:
+            - generic [ref=e56]: "Create a pricing card component with three tiers: Basic, Pro, and Enterprise"
+            - img [ref=e59]
+          - generic [ref=e77]:
+            - img [ref=e80]
+            - generic [ref=e85]:
+              - paragraph [ref=e87]: This is a static response. You can place an Anthropic API key in the .env file to use the Anthropic API for component generation. Let me create an App.jsx file to display the component.
+              - generic [ref=e90]: Creating /App.jsx
+              - separator [ref=e91]
+              - paragraph [ref=e93]: I'll create a Card component for you.
+              - generic [ref=e96]: Creating /components/Card.jsx
+              - separator [ref=e97]
+              - paragraph [ref=e99]: Now let me enhance the component with better styling.
+              - generic [ref=e102]: Editing /components/Card.jsx
+              - separator [ref=e103]
+              - generic [ref=e104]:
+                - paragraph [ref=e105]: "Perfect! I've created:"
+                - list [ref=e106]:
+                  - listitem [ref=e107]:
+                    - strong [ref=e108]: Card.jsx
+                    - text: "- A fully-featured card component"
+                  - listitem [ref=e109]:
+                    - strong [ref=e110]: App.jsx
+                    - text: "- The main app file that displays the component"
+                - paragraph [ref=e111]: The component is now ready to use. You can see the preview on the right side of the screen.
+        - generic [ref=e20]:
+          - textbox "Describe the React component you want to create..." [ref=e21]
+          - button [disabled] [ref=e22]:
+            - img [ref=e23]
+    - separator [ref=e26]
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - tablist [ref=e31]:
+          - tab "Preview" [selected] [ref=e32]
+          - tab "Code" [ref=e33]
+        - generic [ref=e34]:
+          - button "Sign In" [ref=e35]
+          - button "Sign Up" [ref=e36]
+      - iframe [ref=e112]:
+        - generic [ref=f2e6]:
+          - heading "Amazing Product" [level=3] [ref=f2e7]
+          - paragraph [ref=f2e8]: This is a fantastic product that will change your life. Experience the difference today!
+          - button "Learn More" [ref=f2e10] [cursor=pointer]
