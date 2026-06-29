@@ -184,8 +184,8 @@ test("applies correct CSS classes based on loading state", () => {
   );
 
   let submitButton = screen.getByRole("button");
-  expect(submitButton.className).toContain("text-gray-600");
-  expect(submitButton.className).toContain("hover:text-gray-900");
+  let sendIcon = submitButton.querySelector("svg");
+  expect(sendIcon?.getAttribute("class")).toContain("text-blue-600");
 
   rerender(
     <MessageInput
@@ -197,11 +197,12 @@ test("applies correct CSS classes based on loading state", () => {
   );
 
   submitButton = screen.getByRole("button");
-  expect(submitButton.className).toContain("text-gray-300");
-  expect(submitButton.className).toContain("cursor-not-allowed");
+  expect(submitButton.className).toContain("disabled:cursor-not-allowed");
+  sendIcon = submitButton.querySelector("svg");
+  expect(sendIcon?.getAttribute("class")).toContain("text-neutral-300");
 });
 
-test("applies pulse animation to send icon when loading", () => {
+test("disables button when loading regardless of input", () => {
   const { rerender } = render(
     <MessageInput
       input="Test"
@@ -211,8 +212,8 @@ test("applies pulse animation to send icon when loading", () => {
     />
   );
 
-  let sendIcon = screen.getByRole("button").querySelector("svg");
-  expect(sendIcon?.getAttribute("class")).not.toContain("animate-pulse");
+  let submitButton = screen.getByRole("button");
+  expect(submitButton).toHaveProperty("disabled", false);
 
   rerender(
     <MessageInput
@@ -223,8 +224,8 @@ test("applies pulse animation to send icon when loading", () => {
     />
   );
 
-  sendIcon = screen.getByRole("button").querySelector("svg");
-  expect(sendIcon?.getAttribute("class")).toContain("animate-pulse");
+  submitButton = screen.getByRole("button");
+  expect(submitButton).toHaveProperty("disabled", true);
 });
 
 test("textarea has correct styling classes", () => {
@@ -238,11 +239,11 @@ test("textarea has correct styling classes", () => {
   render(<MessageInput {...mockProps} />);
   
   const textarea = screen.getByRole("textbox");
-  expect(textarea.className).toContain("min-h-[100px]");
-  expect(textarea.className).toContain("max-h-[300px]");
+  expect(textarea.className).toContain("min-h-[80px]");
+  expect(textarea.className).toContain("max-h-[200px]");
   expect(textarea.className).toContain("resize-none");
   expect(textarea.className).toContain("focus:ring-2");
-  expect(textarea.className).toContain("focus:ring-blue-500");
+  expect(textarea.className).toContain("focus:ring-blue-500/10");
 });
 
 test("submit button click triggers form submission", async () => {
